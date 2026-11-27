@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="es-EC">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F6F8F4">
+  <title>Portal del socio · Asociación Cacaotera</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --green: #286b44;
+      --dark: #173b29;
+      --muted: #64746b;
+      --border: #dfe6df;
+      --bg: #f6f8f4;
+      --white: #fff;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: #202c24;
+      font-family: system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+    main {
+      max-width: 440px;
+      margin: 0 auto;
+      padding: 32px 20px max(24px,env(safe-area-inset-bottom));
+    }
+    .brand {
+      text-align: center;
+      margin: 12px 0 30px;
+    }
+    .logo {
+      display: grid;
+      place-items: center;
+      width: 60px;
+      height: 60px;
+      margin: 0 auto 12px;
+      background: #e1eee3;
+      color: var(--green);
+      border-radius: 20px;
+    }
+    .brand h1 {
+      font-size: 22px;
+      display: block;
+    }
+    .muted,small {
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .panel {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 8px 28px #173b2908;
+    }
+    h1,h2,h3,p {
+      margin: 0;
+    }
+    .panel-title {
+      font-size: 25px;
+      line-height: 1.2;
+      letter-spacing: -.6px;
+    }
+    h3 {
+      font-size: 16px;
+    }
+    p.description {
+      margin: 10px 0 25px;
+      font-size: 15px;
+      color: var(--muted);
+    }
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 650;
+      margin: 18px 0 7px;
+    }
+    input {
+      width: 100%;
+      height: 52px;
+      border: 1px solid #c8d3cb;
+      background: white;
+      border-radius: 12px;
+      padding: 0 14px;
+      color: #202c24;
+      font: inherit;
+      font-size: 16px;
+    }
+    input:focus {
+      outline: 2px solid var(--green);
+      outline-offset: 2px;
+    }
+    button {
+      width: 100%;
+      min-height: 52px;
+      border: 0;
+      border-radius: 12px;
+      font: inherit;
+      font-weight: 650;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    button:focus-visible {
+      outline: 3px solid #75a78a;
+      outline-offset: 3px;
+    }
+    .primary {
+      background: var(--green);
+      color: white;
+      margin-top: 24px;
+    }
+    .primary:active {
+      background: #1b5132;
+    }
+    .secondary {
+      background: white;
+      border: 1px solid var(--border);
+      color: var(--dark);
+      margin-top: 22px;
+    }
+    .demo {
+      margin-top: 20px;
+      padding: 13px 14px;
+      background: #f3f6f2;
+      border-radius: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .demo b {
+      color: var(--dark);
+    }
+    .error {
+      color: #a32626;
+      font-size: 13px;
+      margin-top: 12px;
+    }
+    .foot {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 22px;
+    }
+    .topline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .avatar {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #e8efe8;
+      color: var(--green);
+      font-weight: 700;
+      flex: none;
+    }
+    .balance {
+      background: #e6f1e7;
+      border-radius: 17px;
+      padding: 20px;
+      color: var(--green);
+      margin-bottom: 14px;
+    }
+    .balance-label {
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .amount {
+      font-size: 49px;
+      font-weight: 730;
+      line-height: 1.1;
+      letter-spacing: -2px;
+      margin: 8px 0 12px;
+    }
+    .amount span {
+      font-size: 17px;
+      letter-spacing: 0;
+      font-weight: 500;
+    }
+    .progress {
+      height: 8px;
+      border-radius: 8px;
+      background: #c7ddcb;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+    .progress div {
+      width: 50%;
+      height: 100%;
+      background: #347950;
+      border-radius: 8px;
+    }
+    .balance small {
+      color: #416a4d;
+    }
+    .metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .metric {
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 13px 11px;
+      min-width: 0;
+    }
+    .metric strong {
+      display: block;
+      font-size: 23px;
+      letter-spacing: -.7px;
+      margin-top: 5px;
+    }
+    .metric small {
+      font-size: 12px;
+    }
+    .land {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      padding: 8px 0 17px;
+      border-bottom: 1px solid var(--border);
+      gap: 8px;
+    }
+    .history {
+      margin-top: 19px;
+    }
+    .sale {
+      display: flex;
+      justify-content: space-between;
+      padding: 13px 0;
+      border-bottom: 1px solid #edf1ed;
+      font-size: 14px;
+    }
+    .sale:last-child {
+      border: 0;
+    }
+    .sale time {
+      color: var(--muted);
+    }
+    [hidden] {
+      display: none!important;
+    }
+    @media(min-width:600px) {
+      main {
+        padding-top: 48px;
+      }
+    }
+    @media(max-width:350px) {
+      main {
+        padding: 20px 12px;
+      }
+      .panel {
+        padding: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="brand">
+      <div class="logo" aria-hidden="true">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7 20h10M10 20c0-5 1-8 5-11M10 14C5 14 3 11 3 6c5 0 8 2 8 7M12 11c0-5 3-8 9-8 0 5-3 9-9 9"/>
+        </svg>
+      </div>
+      <h1>Asociación Cacaotera</h1>
+      <small>Portal de consulta de socios</small>
+    </header>
+
+    <section id="login" class="panel" aria-labelledby="login-title">
+      <h2 class="panel-title" id="login-title">Consulta tu cupo</h2>
+      <p class="description">Ingresa tus datos para conocer tu disponibilidad de venta de cacao.</p>
+      <form id="form">
+        <label for="cedula">Número de cédula</label>
+        <input id="cedula" inputmode="numeric" autocomplete="off" maxlength="4"
+               placeholder="Ingresa tu cédula" required>
+        <label for="pin">PIN de seguridad</label>
+        <input id="pin" type="password" inputmode="numeric" autocomplete="off"
+               maxlength="4" placeholder="Ingresa tu PIN" required>
+        <p id="error" class="error" role="alert" hidden>La cédula o el PIN son incorrectos.</p>
+        <button class="primary" type="submit">Consultar mi cupo</button>
+      </form>
+      <div class="demo">Datos de prueba · Cédula <b>1234</b> · PIN <b>1234</b></div>
+    </section>
+
+    <section id="dashboard" class="panel" aria-labelledby="dashboard-title" hidden>
+      <div class="topline">
+        <div>
+          <small>Bienvenido</small>
+          <h2 class="panel-title" id="dashboard-title" tabindex="-1">Juan Pérez</h2>
+          <small>Socio N.º 001</small>
+        </div>
+        <div class="avatar" aria-hidden="true">JP</div>
+      </div>
+
+      <div class="balance">
+        <p class="balance-label">Cupo disponible</p>
+        <p class="amount">150 <span>quintales</span></p>
+        <div class="progress" role="progressbar" aria-label="Cupo utilizado"
+             aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"><div></div></div>
+        <small>50 % de tu cupo utilizado</small>
+      </div>
+      <div class="metrics">
+        <div class="metric"><small>Cupo asignado</small><strong>300 qq</strong></div>
+        <div class="metric"><small>Cacao vendido</small><strong>150 qq</strong></div>
+      </div>
+      <div class="land"><span>Hectáreas registradas</span><b>12 ha</b></div>
+
+      <section class="history" aria-labelledby="sales-title">
+        <h3 id="sales-title">Últimas ventas</h3>
+        <div class="sale"><time datetime="2026-11-25">25 nov. 2026</time><b>50 qq</b></div>
+        <div class="sale"><time datetime="2026-11-18">18 nov. 2026</time><b>75 qq</b></div>
+        <div class="sale"><time datetime="2026-11-10">10 nov. 2026</time><b>25 qq</b></div>
+      </section>
+      <button class="secondary" id="logout" type="button">Cerrar sesión</button>
+    </section>
+
+    <footer class="foot">Demostración interactiva · Información ficticia</footer>
+  </main>
+  <script>
+    const form = document.getElementById('form');
+    const cedula = document.getElementById('cedula');
+    const pin = document.getElementById('pin');
+    const error = document.getElementById('error');
+    const login = document.getElementById('login');
+    const dashboard = document.getElementById('dashboard');
+    const demoCode = '1234';
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (cedula.value !== demoCode || pin.value !== demoCode) {
+        error.hidden = false;
+        return;
+      }
+
+      form.reset();
+      error.hidden = true;
+      login.hidden = true;
+      dashboard.hidden = false;
+      document.getElementById('dashboard-title').focus();
+      window.scrollTo(0, 0);
+    });
+
+    form.addEventListener('input', () => {
+      error.hidden = true;
+    });
+
+    document.getElementById('logout').addEventListener('click', () => {
+      dashboard.hidden = true;
+      login.hidden = false;
+      form.reset();
+      cedula.focus();
+      window.scrollTo(0, 0);
+    });
+  </script>
+</body>
+</html>
