@@ -155,14 +155,23 @@
       margin-bottom: 22px;
     }
     .welcome {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: var(--green);
+      color: var(--white);
       text-align: center;
-      padding-block: 36px;
     }
     .welcome .avatar {
       margin: 0 auto 14px;
+      color: inherit;
+      background: rgb(255 255 255 / 15%);
     }
     @media (prefers-reduced-motion: no-preference) {
-      .welcome:not([hidden]) {
+      .welcome-content {
         animation: appear 220ms ease-out;
       }
       @keyframes appear {
@@ -319,9 +328,11 @@
       <div class="demo">Datos de prueba · Cédula <b>1234</b> · PIN <b>1234</b></div>
     </section>
 
-    <section id="welcome" class="panel welcome" aria-labelledby="welcome-title" hidden>
-      <div class="avatar" aria-hidden="true">JI</div>
-      <h2 class="panel-title" id="welcome-title" tabindex="-1">Bienvenido, Juan Infante</h2>
+    <section id="welcome" class="welcome" aria-labelledby="welcome-title" hidden>
+      <div class="welcome-content">
+        <div class="avatar" aria-hidden="true">JI</div>
+        <h2 class="panel-title" id="welcome-title" tabindex="-1">Bienvenido, Juan Infante</h2>
+      </div>
     </section>
 
     <section id="dashboard" class="panel" aria-labelledby="dashboard-title" hidden>
