@@ -154,6 +154,22 @@
       gap: 12px;
       margin-bottom: 22px;
     }
+    .welcome {
+      text-align: center;
+      padding-block: 36px;
+    }
+    .welcome .avatar {
+      margin: 0 auto 14px;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .welcome:not([hidden]) {
+        animation: appear 220ms ease-out;
+      }
+      @keyframes appear {
+        from { opacity: 0; transform: translateY(5px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+    }
     .avatar {
       width: 44px;
       height: 44px;
@@ -297,14 +313,18 @@
       <div class="demo">Datos de prueba · Cédula <b>1234</b> · PIN <b>1234</b></div>
     </section>
 
+    <section id="welcome" class="panel welcome" aria-labelledby="welcome-title" hidden>
+      <div class="avatar" aria-hidden="true">JI</div>
+      <h2 class="panel-title" id="welcome-title" tabindex="-1">Bienvenido, Juan Infante</h2>
+    </section>
+
     <section id="dashboard" class="panel" aria-labelledby="dashboard-title" hidden>
       <div class="topline">
         <div>
-          <small>Bienvenido</small>
-          <h2 class="panel-title" id="dashboard-title" tabindex="-1">Juan Pérez</h2>
+          <h2 class="panel-title" id="dashboard-title" tabindex="-1">Juan Infante</h2>
           <small>Socio N.º 001</small>
         </div>
-        <div class="avatar" aria-hidden="true">JP</div>
+        <div class="avatar" aria-hidden="true">JI</div>
       </div>
 
       <div class="balance">
@@ -337,8 +357,10 @@
     const pin = document.getElementById('pin');
     const error = document.getElementById('error');
     const login = document.getElementById('login');
+    const welcome = document.getElementById('welcome');
     const dashboard = document.getElementById('dashboard');
     const demoCode = '1234';
+    const welcomeDurationMs = 1400;
 
     form.addEventListener('submit', (event) => {
       event.preventDefault();
@@ -350,9 +372,15 @@
       form.reset();
       error.hidden = true;
       login.hidden = true;
-      dashboard.hidden = false;
-      document.getElementById('dashboard-title').focus();
+      welcome.hidden = false;
+      document.getElementById('welcome-title').focus();
       window.scrollTo(0, 0);
+
+      window.setTimeout(() => {
+        welcome.hidden = true;
+        dashboard.hidden = false;
+        document.getElementById('dashboard-title').focus();
+      }, welcomeDurationMs);
     });
 
     form.addEventListener('input', () => {
