@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es-EC">
+<html lang="es-EC" data-modo="local">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -317,7 +317,7 @@
       <p class="description">Ingresa tus datos para conocer tu disponibilidad de venta de cacao.</p>
       <form id="form">
         <label for="cedula">Número de cédula</label>
-        <input id="cedula" inputmode="numeric" autocomplete="off" maxlength="4"
+        <input id="cedula" inputmode="numeric" autocomplete="off" maxlength="10"
                placeholder="Ingresa tu cédula" required>
         <label for="pin">PIN de seguridad</label>
         <input id="pin" type="password" inputmode="numeric" autocomplete="off"
@@ -366,51 +366,7 @@
       <button class="secondary" id="logout" type="button">Cerrar sesión</button>
     </section>
 
-    <footer class="foot">Demostración interactiva · Información ficticia</footer>
+    <footer class="foot">Demostración interactiva · Información ficticia<br><a id="admin" href="secretaria.html">Panel de secretaría</a></footer>
   </main>
-  <script>
-    const form = document.getElementById('form');
-    const cedula = document.getElementById('cedula');
-    const pin = document.getElementById('pin');
-    const error = document.getElementById('error');
-    const login = document.getElementById('login');
-    const welcome = document.getElementById('welcome');
-    const dashboard = document.getElementById('dashboard');
-    const demoCode = '1234';
-    const welcomeDurationMs = 1400;
-
-    form.addEventListener('submit', (event) => {
-      event.preventDefault();
-      if (cedula.value !== demoCode || pin.value !== demoCode) {
-        error.hidden = false;
-        return;
-      }
-
-      form.reset();
-      error.hidden = true;
-      login.hidden = true;
-      welcome.hidden = false;
-      document.getElementById('welcome-title').focus();
-      window.scrollTo(0, 0);
-
-      window.setTimeout(() => {
-        welcome.hidden = true;
-        dashboard.hidden = false;
-        document.getElementById('dashboard-title').focus();
-      }, welcomeDurationMs);
-    });
-
-    form.addEventListener('input', () => {
-      error.hidden = true;
-    });
-
-    document.getElementById('logout').addEventListener('click', () => {
-      dashboard.hidden = true;
-      login.hidden = false;
-      form.reset();
-      cedula.focus();
-      window.scrollTo(0, 0);
-    });
-  </script>
-</body>
-</html>
+  <script src="datos.js"></script><script src="portal.js"></script>
+</body></html>
